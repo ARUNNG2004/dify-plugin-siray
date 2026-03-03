@@ -1,23 +1,42 @@
 #!/usr/bin/env python3
 """
-Siray AI Dify Plugin
+Siray AI Dify Plugin — Entry Point
+====================================
+
 Version: 0.1.0 (Foundation Release)
 
-This file serves as the executable entry point for the project.
-Future versions will integrate Siray.ai APIs and plugin logic.
+**Purpose**:
+    This module is the executable entry point for the Siray AI Dify Plugin.
+    It bootstraps logging, initializes the plugin, and starts execution.
+
+**How it works**:
+    1. Configures structured logging based on the ``SIRAY_LOG_LEVEL`` env var.
+    2. Instantiates the ``SirayPlugin`` class from the ``siray_plugin`` package.
+    3. Validates configuration and runs the core plugin logic.
+
+**Usage**:
+    Run directly::
+
+        python main.py
+
+    Or import and call programmatically::
+
+        from main import main
+        main()
+
+**Environment Variables**:
+    SIRAY_API_KEY        — API key for Siray AI (optional for foundation).
+    SIRAY_API_BASE_URL   — Override the default API endpoint.
+    SIRAY_LOG_LEVEL      — Logging verbosity (default: INFO).
+
+See ``manifest.yaml`` for the full plugin specification.
 """
 
 import sys
 import logging
-from datetime import datetime
 
-
-# --------------------------------------------------
-# Configuration
-# --------------------------------------------------
-
-APP_NAME = "Siray AI Dify Plugin"
-APP_VERSION = "0.1.0"
+from siray_plugin.config import LOG_LEVEL
+from siray_plugin.plugin import SirayPlugin, SirayPluginError
 
 
 # --------------------------------------------------
@@ -25,43 +44,16 @@ APP_VERSION = "0.1.0"
 # --------------------------------------------------
 
 def setup_logging():
-    """Configure application-wide logging."""
+    """
+    Configure application-wide logging.
+
+    The log level is read from the ``SIRAY_LOG_LEVEL`` environment variable
+    (default: ``INFO``).  Output format includes timestamp, level, and message.
+    """
     logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s",
+        level=getattr(logging, LOG_LEVEL, logging.INFO),
+        format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
     )
-
-
-# --------------------------------------------------
-# Core Application Logic
-# --------------------------------------------------
-
-def initialize_application():
-    """
-    Initialize application components.
-    Placeholder for future API integrations.
-    """
-    logging.info("Initializing application components...")
-
-    # Future integration point:
-    # - Load configuration files
-    # - Initialize Siray API client
-    # - Validate environment variables
-
-    logging.info("Initialization complete.")
-
-
-def run():
-    """
-    Main execution logic of the application.
-    """
-    logging.info(f"Starting {APP_NAME} v{APP_VERSION}")
-    logging.info(f"Execution time: {datetime.utcnow().isoformat()} UTC")
-
-    initialize_application()
-
-    logging.info("Application is running.")
-    logging.info("Foundation setup successful.")
 
 
 # --------------------------------------------------
@@ -69,15 +61,33 @@ def run():
 # --------------------------------------------------
 
 def main():
+    """
+    Application entry point.
+
+    Sets up logging, creates a :class:`SirayPlugin` instance, initializes it,
+    and runs the core logic.  Handles ``KeyboardInterrupt`` and unexpected
+    errors gracefully with appropriate exit codes.
+
+    Exit Codes:
+        0 — Success or user-initiated interrupt.
+        1 — Unhandled runtime error.
+        2 — Configuration or plugin error.
+    """
     setup_logging()
+    logger = logging.getLogger(__name__)
 
     try:
-        run()
+        plugin = SirayPlugin()
+        plugin.initialize()
+        plugin.run()
     except KeyboardInterrupt:
-        logging.warning("Application interrupted by user.")
+        logger.warning("Application interrupted by user.")
         sys.exit(0)
-    except Exception as e:
-        logging.error(f"Unexpected error: {e}")
+    except SirayPluginError as exc:
+        logger.error("Plugin error: %s", exc)
+        sys.exit(2)
+    except Exception as exc:
+        logger.error("Unexpected error: %s", exc, exc_info=True)
         sys.exit(1)
 
 
