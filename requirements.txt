@@ -1,9 +1,1 @@
-# Core dependencies
-# (none required for foundation release)
-
-# Development / Testing
-pytest>=7.0
-flake8>=6.0
-black>=23.0
-isort>=5.12
-mypy>=1.0
+dify-plugin

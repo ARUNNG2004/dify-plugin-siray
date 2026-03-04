@@ -1,42 +1,10 @@
-name: siray-ai-dify-plugin
-version: 0.1.0
-description: >
-  Siray AI plugin for the Dify platform. Provides integration hooks
-  to extend Dify with Siray AI capabilities including intelligent
-  automation and AI-powered workflows.
-author: siray-ai
-license: MIT
-homepage: https://github.com/siray-ai/dify-plugin-siray
-repository: https://github.com/siray-ai/dify-plugin-siray
-
-# Plugin specification
-plugin:
-  entry_point: main.py
-  python_version: ">=3.9"
-  type: extension
-
-# Required environment variables
-environment:
-  SIRAY_API_KEY:
-    description: "API key for Siray AI authentication"
-    required: false
-  SIRAY_API_BASE_URL:
-    description: "Base URL for the Siray AI API"
-    required: false
-    default: "https://api.siray.ai/v1"
-  SIRAY_LOG_LEVEL:
-    description: "Logging verbosity (DEBUG, INFO, WARNING, ERROR, CRITICAL)"
-    required: false
-    default: "INFO"
-  SIRAY_TIMEOUT:
-    description: "HTTP request timeout in seconds"
-    required: false
-    default: "30"
-  SIRAY_MAX_RETRIES:
-    description: "Maximum number of API request retries"
-    required: false
-    default: "3"
-
-# Dependencies
-dependencies:
-  python: []
+version: 0.0.1
+type: model
+author: siray
+name: siray
+description: Siray model plugin for Dify
+icon: _assets/icon.svg
+permissions:
+  - models
+  - llm
+  - storage

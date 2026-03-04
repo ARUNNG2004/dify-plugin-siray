@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""
-Siray AI Dify Plugin — Entry Point
-====================================
 
 Version: 0.1.0 (Foundation Release)
 
@@ -93,3 +89,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+import sys
+from dify_plugin import DifyPluginEnv, Plugin
+
+plugin = Plugin(DifyPluginEnv(MAX_REQUEST_TIMEOUT=120))
+
+if __name__ == "__main__":
+    plugin.run()
