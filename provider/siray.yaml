@@ -1,0 +1,16 @@
+provider: siray
+label:
+  en_US: Siray
+icon_small:
+  en_US: ../_assets/icon.svg
+icon_large:
+  en_US: ../_assets/icon.svg
+background: "#FFFFFF"
+supported_credential_types:
+  - api_key
+credentials_schema:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API Key

@@ -1,0 +1,10 @@
+version: 0.0.1
+type: model
+author: siray
+name: siray
+description: Siray model plugin for Dify
+icon: _assets/icon.svg
+permissions:
+  - models
+  - llm
+  - storage
